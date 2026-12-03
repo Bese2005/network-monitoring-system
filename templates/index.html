@@ -4,8 +4,10 @@
 <head>
     
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"
-    <title> Network Monitoring system</tittle>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Network Monitoring system</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body> 
@@ -22,7 +24,46 @@
       
        <main>
            <h2> Network Overview</h2>
-           <p> Welcome to your network monitoring dashboard.</p>
+           <p> overview of devices registered in your network.</p>
+            
+           <section class="dashboard-cards">
+       
+              <div class="card total-card">
+                  <h3> Total Devices </h3>
+                  <p> {{ total_devices }} </p>
+             </div>
+
+              <div class="card online-card">
+                  <h3>Online Devices </h3>
+                   <p> {{online_devices}} </p>
+              </div>
+              
+             <div class="card no-response-card">
+                    <h3>No Response</h3>
+                    <p> {{no_response_devices}} </p>
+                  </div>
+         </section> 
+
+         <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Device Name</th>
+                    <th>IP Address</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+                {% for device in devices %}
+                <tr>
+                    <td>{{ device[0] }}</td>
+                    <td>{{ device[1] }}</td>
+                    <td>{{ device[2] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+         </table>
       </main>
     </div>
 
