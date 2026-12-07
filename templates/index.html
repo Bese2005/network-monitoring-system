@@ -50,6 +50,8 @@
                     <th>ID</th>
                     <th>Device Name</th>
                     <th>IP Address</th>
+                    <th>Status</th>
+                    <th>Actions</th>
                 </tr>
 
             </thead>
@@ -57,13 +59,35 @@
             <tbody>
                 {% for device in devices %}
                 <tr>
-                    <td>{{ device[0] }}</td>
+                    <td>{{ loop.index }}</td>
                     <td>{{ device[1] }}</td>
                     <td>{{ device[2] }}</td>
+                     <td class="{{ 'online' if device_statuses[loop.index0] == 'Online' else 'no-response' }}">
+    {{ device_statuses[loop.index0] }}
+</td>
+                     <td>
+    <form action="{{ url_for('delete_device', device_id=device[0]) }}" method="POST">
+        <button type="submit">Delete</button>
+    </form>
+</td>
                 </tr>
                 {% endfor %}
             </tbody>
          </table>
+
+         <!-- ADD NEW DEVICE FORM -->
+        <h2>Add New Device</h2>
+
+        <form action="{{ url_for('add_device')}}" method="POST">
+        
+        <label>Device Name:</label>
+        <input type ="text" name="device_name" required>
+
+        <label>IP Address:</label>
+        <input type="text" name="ip_address" required>
+
+        <button type="submit">Add Device</button>
+        </form>
       </main>
     </div>
 

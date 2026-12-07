@@ -1,5 +1,5 @@
 
-from flask import Flask,render_template
+from flask import Flask,render_template,request,redirect,url_for
 import os
 import pymysql
 import subprocess
@@ -67,11 +67,52 @@ def home ():
 
     return render_template ("index.html" , 
     devices=devices,
+    device_statuses=device_statuses,
     total_devices=total_devices,
     online_devices=online_devices,
     no_response_devices=no_response_devices
     )
+# Add device to database
+@app.route("/add_device", methods=["POST"])
+def add_device():
+    device_name  = request.form["device_name"]
+    ip_address = request.form ["ip_address"]
 
- 
+    connection = get_db_connection()
+    cursor =connection.cursor()
+
+    cursor. execute(
+        "INSERT INTO devices (Device_name, IP_address) VALUES (%s, %s)",
+        (device_name, ip_address)
+    )
+    connection.commit()
+    cursor.close()
+    connection.close()
+
+    return redirect(url_for("home"))
+
+
+    # Delete device from database
+@app.route("/delete-device/<int:device_id>", methods=["POST"])
+def delete_device(device_id):
+
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        "DELETE FROM devices WHERE id = %s",
+        (device_id,)
+    )
+
+    connection.commit()
+
+    cursor.close()
+    connection.close()
+
+    return redirect(url_for("home"))
+
+
+
+    
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001)  

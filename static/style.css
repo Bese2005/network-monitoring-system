@@ -123,3 +123,64 @@ main p {
     border-top: 4px solid #d97706;
     background-color:#fffbeb;
 }
+.online {
+    color: green;
+    font-weight: bold;
+}
+
+.no-response {
+    color: red;
+    font-weight: bold;
+}
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+
+    padding: 10px 15px;
+    text-align: left;
+
+}
+/* ADD NEW DEVICE FORM */
+form{
+    margin-top:20px;
+    padding :20px;
+    background-color:#f5f5f5;
+    border-radius:8px;
+    max-width :400px;
+
+}
+
+form label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+
+}
+form input{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    box-sizing:border-box;
+
+
+}
+
+form button{
+    padding:10px 18px;
+    background-color:#2563eb;
+    color: white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+form button:hover:hover{
+    background-color:#1d4ed8;
+}
